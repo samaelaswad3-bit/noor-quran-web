@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#174f3a">
+  <title>نور القرآن</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231b684a%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2237%22 fill=%22white%22>ق</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=reading-only-1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="نور القرآن">
+        <span class="brand-mark">﷽</span>
+        <span>
+          <strong>نور القرآن</strong>
+          <small>رفيقك في القراءة والتدبر</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-view="reader">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21.5v-16Z"/></svg>
+          <span>قراءة واستماع</span>
+        </button>
+        <button class="nav-item" data-view="reading">
+          <svg viewBox="0 0 24 24"><path d="M5 3.5h14v17H5zM8 7h8M8 11h8M8 15h5"/></svg>
+          <span>قراءة فقط</span>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <svg viewBox="0 0 24 24"><path d="M12 21.1 10.55 19.8C5.4 15.1 2 12 2 8.2A5.18 5.18 0 0 1 7.2 3a5.7 5.7 0 0 1 4.8 2.6A5.7 5.7 0 0 1 16.8 3 5.18 5.18 0 0 1 22 8.2c0 3.8-3.4 6.9-8.55 11.6Z"/></svg>
+          <span>المفضلة</span>
+        </button>
+      </nav>
+
+      <div class="surah-heading">
+        <span>السور</span>
+        <button id="closeSidebar" class="icon-btn close-sidebar" aria-label="إغلاق القائمة">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        <input id="surahSearch" type="search" placeholder="ابحث عن سورة..." autocomplete="off">
+      </label>
+      <div class="surah-list" id="surahList"></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuButton" class="icon-btn menu-button" aria-label="فتح قائمة السور">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="current-surah">
+          <span id="surahType">سورة مكية</span>
+          <strong id="topSurahName">الفاتحة</strong>
+        </div>
+        <button id="themeButton" class="icon-btn" aria-label="تغيير المظهر">
+          <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg>
+        </button>
+      </header>
+
+      <section class="reader" id="readerView">
+        <div class="reader-toolbar">
+          <div class="reader-mode" aria-label="طريقة عرض المصحف">
+            <button class="mode-btn active" data-mode="surah">سورة</button>
+            <button class="mode-btn" data-mode="mushaf">المصحف</button>
+          </div>
+          <button id="favoriteSurahButton" class="icon-btn reader-favorite" aria-label="إضافة السورة إلى المفضلة">
+            <svg viewBox="0 0 24 24"><path d="M12 21.1 10.55 19.8C5.4 15.1 2 12 2 8.2A5.18 5.18 0 0 1 7.2 3a5.7 5.7 0 0 1 4.8 2.6A5.7 5.7 0 0 1 16.8 3 5.18 5.18 0 0 1 22 8.2c0 3.8-3.4 6.9-8.55 11.6Z"/></svg>
+          </button>
+        </div>
+
+        <div class="surah-header">
+          <span class="ornament">﴿</span>
+          <div>
+            <h1 id="surahTitle">سُورَةُ الفَاتِحَة</h1>
+            <p id="surahMeta">سبع آيات • مكية</p>
+          </div>
+          <span class="ornament">﴾</span>
+        </div>
+
+        <div class="basmalah" id="basmalah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+        <article class="quran-text" id="quranText" aria-live="polite">
+          <div class="loading"><span></span><span></span><span></span></div>
+        </article>
+
+        <article class="mushaf-view" id="mushafView" hidden>
+          <div class="mushaf-page-wrap" id="mushafPageWrap">
+            <img id="mushafImage" class="mushaf-image" alt="صفحة من المصحف">
+            <div class="mushaf-fallback" id="mushafFallback"></div>
+          </div>
+          <div class="mushaf-pagination">
+            <button id="prevPage" class="nav-surah" aria-label="الصفحة التالية">
+              <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+              <span><small>الصفحة التالية</small><strong id="prevPageNumber">—</strong></span>
+            </button>
+            <label class="page-jump">
+              <span>الصفحة</span>
+              <input id="pageNumber" type="number" min="1" max="604" value="1">
+              <small>من 604</small>
+            </label>
+            <button id="nextPage" class="nav-surah" aria-label="الصفحة السابقة">
+              <span><small>الصفحة السابقة</small><strong id="nextPageNumber">2</strong></span>
+              <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <div class="surah-navigation">
+          <button id="prevSurah" class="nav-surah">
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            <span><small>السورة السابقة</small><strong id="prevName">—</strong></span>
+          </button>
+          <button id="nextSurah" class="nav-surah">
+            <span><small>السورة التالية</small><strong id="nextName">البقرة</strong></span>
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="favorites-view" id="favoritesView" hidden>
+        <div class="favorites-header">
+          <p>قائمتك الخاصة</p>
+          <h1>السور المفضلة</h1>
+        </div>
+        <div class="favorite-grid" id="favoriteGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="audio-player" id="audioPlayer">
+    <div class="player-surah">
+      <div class="player-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13M9 9l10-2"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+      </div>
+      <div>
+        <small>سورة</small>
+        <strong id="playerSurahName">الفاتحة</strong>
+      </div>
+    </div>
+
+    <div class="player-center">
+      <div class="player-controls">
+        <button id="previousTrack" class="control-btn" aria-label="السورة السابقة">
+          <svg viewBox="0 0 24 24"><path d="m7 6 8 6-8 6V6ZM18 6v12"/></svg>
+        </button>
+        <button id="playButton" class="play-btn" aria-label="تشغيل">
+          <svg class="play-icon" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button id="nextTrack" class="control-btn" aria-label="السورة التالية">
+          <svg viewBox="0 0 24 24"><path d="m17 6-8 6 8 6V6ZM6 6v12"/></svg>
+        </button>
+      </div>
+      <div class="timeline">
+        <span id="currentTime">0:00</span>
+        <input id="seekBar" type="range" min="0" max="100" value="0" aria-label="موضع التشغيل">
+        <span id="duration">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-options">
+      <select id="reciterSelect" aria-label="اختيار القارئ"></select>
+      <button id="favoriteButton" class="icon-btn" aria-label="إضافة إلى المفضلة">
+        <svg viewBox="0 0 24 24"><path d="M12 21.1 10.55 19.8C5.4 15.1 2 12 2 8.2A5.18 5.18 0 0 1 7.2 3a5.7 5.7 0 0 1 4.8 2.6A5.7 5.7 0 0 1 16.8 3 5.18 5.18 0 0 1 22 8.2c0 3.8-3.4 6.9-8.55 11.6Z"/></svg>
+      </button>
+      <button id="downloadButton" class="icon-btn" aria-label="تحميل التلاوة">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      </button>
+      <div class="volume">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5ZM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>
+        <input id="volumeBar" type="range" min="0" max="100" value="80" aria-label="مستوى الصوت">
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js?v=reading-only-1"></script>
+</body>
+</html>
